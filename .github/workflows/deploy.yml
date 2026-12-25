@@ -31,8 +31,8 @@ jobs:
           cache-dependency-path: FRONTEND/client/package-lock.json
 
       - name: Install dependencies
-        working-directory: FRONTEND/client
-        run: npm ci
+  working-directory: FRONTEND/client
+  run: npm install
 
       - name: Build React App
         working-directory: FRONTEND/client
