@@ -4,9 +4,10 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-const MONGO_URI = "mongodb+srv://<db_username>:hBQV2b5ftGXtAupJ@cluster0.dudukna.mongodb.net/smartwaste";
+// MongoDB Atlas Connection
+const MONGO_URI = process.env.MONGO_URI;
 
 app.use(cors());
 app.use(express.json());
@@ -112,7 +113,7 @@ app.post("/api/auth/register", async (req, res) => {
         const newUser = new User({
             name,
             email,
-            password: password,
+            password,
             role: "User"
         });
 
@@ -340,7 +341,10 @@ app.patch("/api/reports/:id/status", async (req, res) => {
         const report = await WasteReport.findByIdAndUpdate(
             req.params.id,
             { status },
-            { new: true, runValidators: true }
+            {
+                new: true,
+                runValidators: true
+            }
         );
 
         if (!report) {
@@ -373,14 +377,20 @@ app.get("/", (req, res) => {
 // 12. START SERVER
 // =================================
 
+if (!MONGO_URI) {
+    console.log("MongoDB URI is missing. Add MONGO_URI in Render Environment.");
+    process.exit(1);
+}
+
 mongoose.connect(MONGO_URI)
     .then(() => {
         console.log("MongoDB Connected Successfully");
 
         app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+            console.log(`Server running on port ${PORT}`);
         });
     })
     .catch((error) => {
         console.log("MongoDB Connection Error:", error.message);
+        process.exit(1);
     });
