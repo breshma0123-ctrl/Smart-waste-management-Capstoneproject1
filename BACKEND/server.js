@@ -1,3 +1,4 @@
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -5,7 +6,7 @@ const cors = require("cors");
 const app = express();
 const PORT = 5000;
 
-const MONGO_URI = "mongodb+srv://smartwaste:oqHInGi1QwP85Ulc@cluster0.dudukna.mongodb.net/smartwaste";
+const MONGO_URI = "mongodb://127.0.0.1:27017/smartwaste";
 
 app.use(cors());
 app.use(express.json());
